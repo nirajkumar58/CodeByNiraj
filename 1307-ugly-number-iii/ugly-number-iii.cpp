@@ -1,13 +1,10 @@
 class Solution {
-    long long fnc(long long x, long long a, long long b, long long c) {
+long long fnc(long long x, long long a, long long b, long long c){
         long long ab=lcm(a,b);
         long long bc=lcm(b,c);
         long long ac=lcm(a,c);
         long long abc=lcm(ab,c);
-
-        return x/a + x/b + x/c
-             - x/ab - x/bc - x/ac
-             + x/abc;
+        return x/a+x/b+x/c-x/ab-x/bc-x/ac+x/abc;
     }
 public:
     int nthUglyNumber(int n, int a, int b, int c) {
