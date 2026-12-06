@@ -13,7 +13,7 @@ public:
         int d=lcm(a,b);
         d=lcm(d,c);
         while(l<=r){
-            cout<<"hi"<<endl;
+            // cout<<"hi"<<endl;
             long long mid=l+(r-l)/2;
             long long t=fnc(mid,a,b,c);
             if(t>=n){
