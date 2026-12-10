@@ -10,7 +10,7 @@ public:
         for(int i=0; i<m; i++){
             int j=mp[o[i][0]];
             nums[j]=o[i][1];
-            // mp.erase(j);
+            mp.erase(o[i][0]);
             mp[nums[j]]=j;
         }
         return nums;
