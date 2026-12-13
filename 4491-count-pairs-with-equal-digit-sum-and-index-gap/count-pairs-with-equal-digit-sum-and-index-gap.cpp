@@ -29,7 +29,7 @@ public:
         long long cnt=0;
         unordered_map<int, long long> mp;
         for(int i=0; i<n; i++){
-            int j=i-max(d,1);
+            int j=i-d;
             if(j>=0){
                 mp[v[j]]++;
             }
