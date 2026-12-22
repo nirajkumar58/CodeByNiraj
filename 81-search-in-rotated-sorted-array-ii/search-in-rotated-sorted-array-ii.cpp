@@ -5,8 +5,8 @@ public:
         while(l<=r){
             int mid=l+(r-l)/2;
             if(target==nums[mid]) return true;
-            if(nums[l]==nums[mid]){
-                l++;
+            if(nums[r]==nums[mid]){
+                r--;
                 continue;
             }
             if(nums[l]<=nums[mid]){
