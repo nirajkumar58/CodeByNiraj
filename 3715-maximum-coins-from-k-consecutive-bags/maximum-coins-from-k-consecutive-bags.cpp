@@ -1,46 +1,34 @@
 class Solution {
 public:
-    long long get(long long x, vector<vector<int>>& v, 
-                  vector<long long>& pref, vector<long long>& st) {
-
-        int idx = upper_bound(st.begin(), st.end(), x) - st.begin() - 1;
-
-        if(idx < 0) return 0;
-
-        long long cnt = min(x, 1LL * v[idx][1]) - v[idx][0] + 1;
-
-        return pref[idx] + cnt * v[idx][2];
-    }
-
     long long maximumCoins(vector<vector<int>>& coins, int k) {
-        vector<vector<int>> v = coins;
-        vector<long long> pref, st;
+        int n=coins.size();
+        sort(coins.begin(),coins.end());
+        vector<long long> prefix(n+1,0);
+        vector<int> starts(n),ends(n);
 
-        sort(v.begin(), v.end());
-
-        pref.push_back(0);
-
-        for(int i = 0; i < v.size(); i++) {
-            st.push_back(v[i][0]);
-
-            long long cnt = 1LL * (v[i][1] - v[i][0] + 1) * v[i][2];
-
-            pref.push_back(pref.back() + cnt);
+        for(int i=0; i<n; i++){
+            starts[i]=coins[i][0];
+            ends[i]=coins[i][1];
+            prefix[i+1]=prefix[i]+ 1LL*(coins[i][1]-coins[i][0]+1)*coins[i][2];
         }
+        long long ans=0;
 
-        long long ans = 0;
-
-        for(int i = 0; i < v.size(); i++) {
-            long long l = v[i][0];
-            long long r = v[i][1];
-
-            ans = max(ans, get(l + k - 1, v, pref, st) - 
-                          get(l - 1, v, pref, st));
-
-            ans = max(ans, get(r, v, pref, st) - 
-                          get(r - k, v, pref, st));
+        for(int i=0; i<n; i++){
+            long long curr=0;
+            int s=coins[i][0], target=s+k-1;
+            int j=lower_bound(ends.begin(),ends.end(),target)-ends.begin();
+            curr+=1LL*(prefix[j]-prefix[i]);
+            if(j<n) curr+=1LL*max(0,target-coins[j][0]+1)*coins[j][2];
+            ans=max(ans,curr);
         }
-
+        for(int i=0; i<n; i++){
+            long long curr=0;
+            int s=coins[i][1], target=s-k+1;
+            int j=lower_bound(starts.begin(),starts.end(),target)-starts.begin();
+            curr+=1LL*(prefix[i+1]-prefix[j]);
+            if(j>0) curr+=1LL*max(0,coins[j-1][1]-target+1)*coins[j-1][2];
+            ans=max(ans,curr);
+        }
         return ans;
     }
 };
