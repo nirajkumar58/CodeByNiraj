@@ -1,7 +1,7 @@
 class Solution {
 public:
     vector<vector<int>> floodFill(vector<vector<int>>& v, int sr, int sc, int color) {
-        if(v[sr][sc]==color) return v;
+        // if(v[sr][sc]==color) return v;
         queue<pair<int,int>> q;
         int temp=v[sr][sc];
         q.push({sr,sc});
