@@ -1,29 +1,29 @@
 class Solution {
-void dfs(unordered_map<int,bool>& vis,unordered_map<int,vector<int>> adj, int i ){
-    vis[i]=true;
-    for(auto j:adj[i]){
-        if(!vis[j]){
-            dfs(vis,adj,j);
+    void dfs(vector<int> &vis, vector<vector<int>> &adj, int i){
+        vis[i]=1;
+        for(auto it:adj[i]){
+            if(!vis[it]) dfs(vis,adj,it);
         }
     }
-}
 public:
-    int findCircleNum(vector<vector<int>>& v) {
-        unordered_map<int,vector<int>> adj;
-        int n=v.size();
-        for(int i=0; i<n; i++){
+    int findCircleNum(vector<vector<int>>& isConnected) {
+        // vector<vector<int>> adj(m);
+        int m=isConnected.size();
+         vector<vector<int>> adj(m);
+        int n=isConnected[0].size();
+        for(int i=0; i<m; i++){
             for(int j=0; j<n; j++){
-                if(v[i][j]==1&&i!=j){
+                if(isConnected[i][j]==1){
                     adj[i].push_back(j);
                 }
             }
         }
         int cnt=0;
-        unordered_map<int,bool> vis;
-        for(int i=0; i<n; i++){
+        vector<int> vis(m,0);
+        for(int i=0; i<m; i++){
             if(!vis[i]){
-                cnt++;
                 dfs(vis,adj,i);
+                cnt++;
             }
         }
         return cnt;
